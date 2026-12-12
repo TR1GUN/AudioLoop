@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="AudioLoop.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:AudioLoop"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="AudioLoop — дублирование звука">
+
+    <Grid Padding="20" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Spacing="4">
+            <TextBlock Text="Дублирование звука"
+                       Style="{StaticResource TitleTextBlockStyle}"/>
+            <TextBlock Text="Системный звук с выбранного источника воспроизводится одновременно на всех отмеченных устройствах вывода."
+                       Style="{StaticResource BodyTextBlockStyle}"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
+            <ComboBox x:Name="SourceCombo"
+                      Width="380"
+                      Header="Источник звука"
+                      SelectionChanged="SourceCombo_SelectionChanged"/>
+            <Button x:Name="RefreshButton"
+                    Content="Обновить список"
+                    VerticalAlignment="Bottom"
+                    Click="RefreshButton_Click"/>
+            <ToggleSwitch x:Name="RoutingToggle"
+                          Header="Дублирование"
+                          OnContent="Вкл"
+                          OffContent="Выкл"
+                          VerticalAlignment="Bottom"
+                          Toggled="RoutingToggle_Toggled"/>
+            <StackPanel VerticalAlignment="Bottom" Spacing="6" Margin="0,0,0,6">
+                <TextBlock Text="Уровень"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <ProgressBar x:Name="LevelBar"
+                             Width="140"
+                             Minimum="0"
+                             Maximum="1"
+                             Value="0"
+                             ToolTipService.ToolTip="Уровень захваченного сигнала"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="2" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Spacing="2">
+                <TextBlock Text="Устройства вывода"
+                           Style="{StaticResource SubtitleTextBlockStyle}"/>
+                <TextBlock Text="Отметьте устройства, на которые нужно дублировать звук. Устройство-источник уже воспроизводит звук само, поэтому исключено из списка."
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <ListView x:Name="TargetsList"
+                      Grid.Row="1"
+                      SelectionMode="None"/>
+        </Grid>
+
+        <Border Grid.Row="3"
+                Padding="12"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="{ThemeResource ControlCornerRadius}">
+            <TextBlock x:Name="StatusText"
+                       Text="Дублирование выключено"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                       TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</Window>
