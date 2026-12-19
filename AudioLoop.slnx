@@ -4,7 +4,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="AudioLoop/AudioLoop.vcxproj">
+  <Project Path="AudioLoop/AudioLoop.vcxproj" Id="da4ce20d-dd1e-48f6-bbdf-37249e477cb8">
     <Deploy />
   </Project>
 </Solution>

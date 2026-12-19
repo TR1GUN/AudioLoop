@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "App.xaml.h"
 #include "MainWindow.xaml.h"
 
@@ -37,7 +37,7 @@ namespace winrt::AudioLoop::implementation
     /// <param name="e">Details about the launch request and process.</param>
     void App::OnLaunched([[maybe_unused]] LaunchActivatedEventArgs const& e)
     {
-        window = make<MainWindow>();
-        window.Activate();
+        window = make<MainWindow>(); // главное окно создаётся скрытым и показывается по шестерёнке во всплывающем окне трея
     }
 }
+

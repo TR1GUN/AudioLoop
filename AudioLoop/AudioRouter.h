@@ -25,7 +25,15 @@ public:
 
     // Пустой id — устройство воспроизведения по умолчанию (с отслеживанием смены).
     void set_source(std::wstring endpointId);
-    void set_targets(std::vector<std::wstring> endpointIds);
+
+    // Устройства-цели с индивидуальной громкостью (0..1); < 0 — следовать за источником.
+    struct TargetGain
+    {
+        std::wstring id;
+        float gain = -1.0f;
+    };
+
+    void set_targets(std::vector<TargetGain> targets);
 
     // Реально открытый источник; пусто, пока захват не запущен.
     std::wstring active_source() const;
@@ -48,7 +56,7 @@ private:
 
     mutable std::mutex m_mutex;
     std::wstring m_sourceId;              // пусто — источник по умолчанию
-    std::vector<std::wstring> m_targets;
+    std::vector<TargetGain> m_targets;
     std::wstring m_activeSource;
 
     std::atomic<bool> m_dirty{ false };

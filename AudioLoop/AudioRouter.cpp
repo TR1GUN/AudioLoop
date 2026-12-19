@@ -1,4 +1,4 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "AudioRouter.h"
 
 #include "AudioEndpoints.h"
@@ -8,7 +8,7 @@ using Microsoft::WRL::ComPtr;
 
 namespace
 {
-    constexpr REFERENCE_TIME kCaptureBufferDuration = 2'000'000; // 200 мс
+    constexpr REFERENCE_TIME kCaptureBufferDuration = 2'000'000; // 200 РјСЃ
     constexpr DWORD kPollIntervalMs = 5;
     constexpr DWORD kSinkRetryIntervalMs = 2000;
     constexpr DWORD kSourceCheckIntervalMs = 1000;
@@ -44,7 +44,7 @@ namespace
             return false;
         }
 
-        // LOOPBACK на render-endpoint: получаем итоговый микс, который система выводит на устройство.
+        // LOOPBACK РЅР° render-endpoint: РїРѕР»СѓС‡Р°РµРј РёС‚РѕРіРѕРІС‹Р№ РјРёРєСЃ, РєРѕС‚РѕСЂС‹Р№ СЃРёСЃС‚РµРјР° РІС‹РІРѕРґРёС‚ РЅР° СѓСЃС‚СЂРѕР№СЃС‚РІРѕ.
         if (FAILED(client->Initialize(AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_LOOPBACK,
             kCaptureBufferDuration, 0, format, nullptr)) ||
             FAILED(client->GetService(IID_PPV_ARGS(&capture))) ||
@@ -58,7 +58,7 @@ namespace
         return true;
     }
 
-    // Общий формат микса в shared mode — float32; на всякий случай поддерживаем и 16 бит.
+    // РћР±С‰РёР№ С„РѕСЂРјР°С‚ РјРёРєСЃР° РІ shared mode вЂ” float32; РЅР° РІСЃСЏРєРёР№ СЃР»СѓС‡Р°Р№ РїРѕРґРґРµСЂР¶РёРІР°РµРј Рё 16 Р±РёС‚.
     float ComputePeak(const BYTE* data, UINT32 frames, const WAVEFORMATEX* format, bool silent)
     {
         if (silent || !data || !format || format->nChannels == 0)
@@ -145,11 +145,11 @@ void AudioRouter::set_source(std::wstring endpointId)
     m_sourceId = std::move(endpointId);
 }
 
-void AudioRouter::set_targets(std::vector<std::wstring> endpointIds)
+void AudioRouter::set_targets(std::vector<TargetGain> targets)
 {
     {
         std::lock_guard lock(m_mutex);
-        m_targets = std::move(endpointIds);
+        m_targets = std::move(targets);
     }
     m_dirty.store(true);
 }
@@ -216,6 +216,7 @@ void AudioRouter::thread_main()
         }
 
         std::map<std::wstring, std::unique_ptr<RenderSink>> sinks;
+        std::map<std::wstring, float> autoGains; // СѓСЃС‚СЂРѕР№СЃС‚РІР°, СЃР»РµРґСѓСЋС‰РёРµ Р·Р° РіСЂРѕРјРєРѕСЃС‚СЊСЋ РёСЃС‚РѕС‡РЅРёРєР°
         m_dirty.store(true);
         ULONGLONG lastRetry = GetTickCount64();
         ULONGLONG lastSourceCheck = GetTickCount64();
@@ -227,7 +228,7 @@ void AudioRouter::thread_main()
             const ULONGLONG now = GetTickCount64();
             const bool retryTime = (now - lastRetry) >= kSinkRetryIntervalMs;
 
-            // 1. Синхронизация списка выходов с выбранными в GUI устройствами
+            // 1. РЎРёРЅС…СЂРѕРЅРёР·Р°С†РёСЏ СЃРїРёСЃРєР° РІС‹С…РѕРґРѕРІ СЃ РІС‹Р±СЂР°РЅРЅС‹РјРё РІ GUI СѓСЃС‚СЂРѕР№СЃС‚РІР°РјРё
             if (m_dirty.exchange(false) || retryTime)
             {
                 if (retryTime)
@@ -235,19 +236,23 @@ void AudioRouter::thread_main()
                     lastRetry = now;
                 }
 
-                std::vector<std::wstring> wanted;
+                std::vector<TargetGain> wanted;
                 {
                     std::lock_guard lock(m_mutex);
                     wanted = m_targets;
                 }
 
-                // Источник уже воспроизводит звук сам — дублировать на него нельзя.
-                wanted.erase(std::remove(wanted.begin(), wanted.end(), source.id), wanted.end());
+                // РСЃС‚РѕС‡РЅРёРє СѓР¶Рµ РІРѕСЃРїСЂРѕРёР·РІРѕРґРёС‚ Р·РІСѓРє СЃР°Рј вЂ” РґСѓР±Р»РёСЂРѕРІР°С‚СЊ РЅР° РЅРµРіРѕ РЅРµР»СЊР·СЏ.
+                wanted.erase(std::remove_if(wanted.begin(), wanted.end(),
+                    [&](const TargetGain& t) { return t.id == source.id; }), wanted.end());
 
                 for (auto it = sinks.begin(); it != sinks.end();)
                 {
-                    if (std::find(wanted.begin(), wanted.end(), it->first) == wanted.end())
+                    const bool stillWanted = std::any_of(wanted.begin(), wanted.end(),
+                        [&](const TargetGain& t) { return t.id == it->first; });
+                    if (!stillWanted)
                     {
+                        autoGains.erase(it->first);
                         it = sinks.erase(it);
                     }
                     else
@@ -256,12 +261,31 @@ void AudioRouter::thread_main()
                     }
                 }
 
-                for (const auto& id : wanted)
+                const float sourceVolume = GetEndpointVolumeScalar(source.id);
+
+                for (const auto& target : wanted)
                 {
-                    auto& sink = sinks[id];
+                    auto& sink = sinks[target.id];
                     if (!sink || !sink->ok())
                     {
-                        sink = std::make_unique<RenderSink>(id, format);
+                        sink = std::make_unique<RenderSink>(target.id, format);
+                        autoGains.erase(target.id);
+                    }
+
+                    // Р“СЂРѕРјРєРѕСЃС‚СЊ: СЏРІРЅРѕ Р·Р°РґР°РЅРЅР°СЏ РїРѕР»СЊР·РѕРІР°С‚РµР»РµРј РёР»Рё СЂР°РІРЅР°СЏ РіСЂРѕРјРєРѕСЃС‚Рё РёСЃС‚РѕС‡РЅРёРєР°.
+                    if (target.gain >= 0.0f)
+                    {
+                        autoGains.erase(target.id);
+                        SetEndpointVolumeScalar(target.id, target.gain);
+                    }
+                    else
+                    {
+                        autoGains[target.id] = -1.0f;
+                        if (sourceVolume >= 0.0f)
+                        {
+                            SetEndpointVolumeScalar(target.id, sourceVolume);
+                            autoGains[target.id] = sourceVolume;
+                        }
                     }
                 }
 
@@ -276,7 +300,7 @@ void AudioRouter::thread_main()
                 m_activeSinks.store(activeSinks);
             }
 
-            // 2. Смена источника: явно выбранного в GUI или устройства по умолчанию
+            // 2. РЎРјРµРЅР° РёСЃС‚РѕС‡РЅРёРєР°: СЏРІРЅРѕ РІС‹Р±СЂР°РЅРЅРѕРіРѕ РІ GUI РёР»Рё СѓСЃС‚СЂРѕР№СЃС‚РІР° РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
             if ((now - lastSourceCheck) >= kSourceCheckIntervalMs)
             {
                 lastSourceCheck = now;
@@ -285,9 +309,27 @@ void AudioRouter::thread_main()
                     reopen = true;
                     break;
                 }
+
+                // РЈСЃС‚СЂРѕР№СЃС‚РІР° РІ СЂРµР¶РёРјРµ В«РєР°Рє РёСЃС‚РѕС‡РЅРёРєВ» СЃР»РµРґСѓСЋС‚ Р·Р° РµРіРѕ РіСЂРѕРјРєРѕСЃС‚СЊСЋ.
+                if (!autoGains.empty())
+                {
+                    const float sourceVolume = GetEndpointVolumeScalar(source.id);
+                    if (sourceVolume >= 0.0f)
+                    {
+                        for (auto& entry : autoGains)
+                        {
+                            if (std::fabs(entry.second - sourceVolume) > 0.005f)
+                            {
+                                entry.second = sourceVolume;
+                                auto it = sinks.find(entry.first);
+                                SetEndpointVolumeScalar(entry.first, sourceVolume);
+                            }
+                        }
+                    }
+                }
             }
 
-            // 3. Забираем всё, что накопилось в loopback, и рассылаем по выходам
+            // 3. Р—Р°Р±РёСЂР°РµРј РІСЃС‘, С‡С‚Рѕ РЅР°РєРѕРїРёР»РѕСЃСЊ РІ loopback, Рё СЂР°СЃСЃС‹Р»Р°РµРј РїРѕ РІС‹С…РѕРґР°Рј
             UINT32 packetFrames = 0;
             HRESULT hr = capture->GetNextPacketSize(&packetFrames);
 
@@ -333,12 +375,13 @@ void AudioRouter::thread_main()
 
             if (FAILED(hr))
             {
-                reopen = true; // endpoint пропал/сменил формат — переоткроем
+                reopen = true; // endpoint РїСЂРѕРїР°Р»/СЃРјРµРЅРёР» С„РѕСЂРјР°С‚ вЂ” РїРµСЂРµРѕС‚РєСЂРѕРµРј
                 captureFailed = true;
             }
         }
 
         sinks.clear();
+        autoGains.clear();
         if (captureClient)
         {
             captureClient->Stop();
@@ -349,7 +392,7 @@ void AudioRouter::thread_main()
 
         if (captureFailed && !stopRequested())
         {
-            // Даём устройству стабилизироваться перед повторным открытием.
+            // Р”Р°С‘Рј СѓСЃС‚СЂРѕР№СЃС‚РІСѓ СЃС‚Р°Р±РёР»РёР·РёСЂРѕРІР°С‚СЊСЃСЏ РїРµСЂРµРґ РїРѕРІС‚РѕСЂРЅС‹Рј РѕС‚РєСЂС‹С‚РёРµРј.
             WaitForSingleObject(m_stopEvent, kCaptureRetryIntervalMs);
         }
     }
@@ -369,3 +412,4 @@ void AudioRouter::thread_main()
         CoUninitialize();
     }
 }
+

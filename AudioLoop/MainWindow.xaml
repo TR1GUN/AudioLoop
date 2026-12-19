@@ -63,7 +63,7 @@
             <StackPanel Grid.Row="0" Spacing="2">
                 <TextBlock Text="Устройства вывода"
                            Style="{StaticResource SubtitleTextBlockStyle}"/>
-                <TextBlock Text="Отметьте устройства, на которые нужно дублировать звук. Устройство-источник уже воспроизводит звук само, поэтому исключено из списка."
+                <TextBlock Text="Отметьте устройства, на которые нужно дублировать звук. Устройство-источник уже воспроизводит звук само, поэтому исключено из списка. Для отмеченных устройств доступна индивидуальная громкость."
                            Style="{StaticResource CaptionTextBlockStyle}"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            TextWrapping="Wrap"/>

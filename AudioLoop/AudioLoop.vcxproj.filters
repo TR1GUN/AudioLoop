@@ -5,14 +5,18 @@
   </ItemGroup>
   <ItemGroup>
     <Page Include="MainWindow.xaml" />
+    <Page Include="TrayFlyout.xaml" />
   </ItemGroup>
   <ItemGroup>
     <Midl Include="MainWindow.idl" />
+    <Midl Include="TrayFlyout.idl" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AudioEndpoints.cpp" />
     <ClCompile Include="AudioRouter.cpp" />
     <ClCompile Include="RenderSink.cpp" />
+    <ClCompile Include="TrayFlyout.xaml.cpp" />
+    <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
   </ItemGroup>
@@ -20,6 +24,8 @@
     <ClInclude Include="AudioEndpoints.h" />
     <ClInclude Include="AudioRouter.h" />
     <ClInclude Include="RenderSink.h" />
+    <ClInclude Include="TrayFlyout.xaml.h" />
+    <ClInclude Include="TrayIcon.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
@@ -44,6 +50,12 @@
     <Image Include="Assets\LockScreenLogo.scale-200.png">
       <Filter>Assets</Filter>
     </Image>
+    <Content Include="Assets\tray.ico">
+      <Filter>Assets</Filter>
+    </Content>
+    <Content Include="Assets\app.ico">
+      <Filter>Assets</Filter>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Assets">

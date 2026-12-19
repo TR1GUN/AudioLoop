@@ -31,6 +31,7 @@
     <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
     <AppContainerApplication>false</AppContainerApplication>
     <AppxPackage>true</AppxPackage>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationType>Windows Store</ApplicationType>
     <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
@@ -100,7 +101,7 @@
       <AdditionalOptions>%(AdditionalOptions) /bigobj /utf-8</AdditionalOptions>
     </ClCompile>
     <Link>
-      <AdditionalDependencies>propsys.lib;avrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>shell32.lib;dwmapi.lib;propsys.lib;avrt.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
@@ -129,6 +130,10 @@
     <ClInclude Include="AudioEndpoints.h" />
     <ClInclude Include="AudioRouter.h" />
     <ClInclude Include="RenderSink.h" />
+    <ClInclude Include="TrayFlyout.xaml.h">
+      <DependentUpon>TrayFlyout.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="TrayIcon.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="App.xaml.h">
       <DependentUpon>App.xaml</DependentUpon>
@@ -140,11 +145,16 @@
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml" />
     <Page Include="MainWindow.xaml" />
+    <Page Include="TrayFlyout.xaml" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AudioEndpoints.cpp" />
     <ClCompile Include="AudioRouter.cpp" />
     <ClCompile Include="RenderSink.cpp" />
+    <ClCompile Include="TrayFlyout.xaml.cpp">
+      <DependentUpon>TrayFlyout.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="TrayIcon.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
@@ -161,6 +171,10 @@
       <SubType>Code</SubType>
       <DependentUpon>MainWindow.xaml</DependentUpon>
     </Midl>
+    <Midl Include="TrayFlyout.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>TrayFlyout.xaml</DependentUpon>
+    </Midl>
   </ItemGroup>
   <ItemGroup>
     <Text Include="readme.txt">
@@ -175,6 +189,14 @@
     <Image Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
     <Image Include="Assets\StoreLogo.png" />
     <Image Include="Assets\Wide310x150Logo.scale-200.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\tray.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\app.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <!--
     Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
