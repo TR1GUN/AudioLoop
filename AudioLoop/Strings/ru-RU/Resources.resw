@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HeaderTitle.Text" xml:space="preserve"><value>Дублирование звука</value></data>
+  <data name="HeaderDescription.Text" xml:space="preserve"><value>Системный звук с выбранного источника воспроизводится одновременно на всех отмеченных устройствах вывода.</value></data>
+  <data name="SourceLabel.Text" xml:space="preserve"><value>Источник звука</value></data>
+  <data name="SourceComboAutomationName" xml:space="preserve"><value>Источник звука</value></data>
+  <data name="RefreshButtonToolTip" xml:space="preserve"><value>Обновить список</value></data>
+  <data name="RefreshButtonAutomationName" xml:space="preserve"><value>Обновить список</value></data>
+  <data name="RoutingToggle.Header" xml:space="preserve"><value>Дублирование</value></data>
+  <data name="RoutingToggle.OnContent" xml:space="preserve"><value>Вкл</value></data>
+  <data name="RoutingToggle.OffContent" xml:space="preserve"><value>Выкл</value></data>
+  <data name="RoutingToggleAutomationName" xml:space="preserve"><value>Дублирование звука</value></data>
+  <data name="LevelLabel.Text" xml:space="preserve"><value>Уровень</value></data>
+  <data name="LevelBarToolTip" xml:space="preserve"><value>Уровень захваченного сигнала</value></data>
+  <data name="OutputsTitle.Text" xml:space="preserve"><value>Устройства вывода</value></data>
+  <data name="OutputsDescription.Text" xml:space="preserve"><value>Отметьте устройства, на которые нужно дублировать звук. Устройство-источник уже воспроизводит звук само, поэтому исключено из списка. Для отмеченных устройств доступна индивидуальная громкость.</value></data>
+  <data name="ColumnDevice.Text" xml:space="preserve"><value>Устройство</value></data>
+  <data name="ColumnVolume.Text" xml:space="preserve"><value>Громкость</value></data>
+  <data name="ColumnDuplication.Text" xml:space="preserve"><value>Дублирование</value></data>
+  <data name="EmptyHint.Text" xml:space="preserve"><value>Активных устройств вывода не найдено.</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>Дублирование выключено</value></data>
+  <data name="SourceHeader.Text" xml:space="preserve"><value>Основное устройство</value></data>
+  <data name="SettingsButtonToolTip" xml:space="preserve"><value>Открыть основные настройки</value></data>
+  <data name="SettingsButtonAutomationName" xml:space="preserve"><value>Открыть основные настройки</value></data>
+  <data name="FlyoutEmptyHint.Text" xml:space="preserve"><value>Других активных устройств воспроизведения не найдено.</value></data>
+  <data name="DeviceVolumeToolTip" xml:space="preserve"><value>Громкость устройства</value></data>
+  <data name="NoOutputDevices" xml:space="preserve"><value>Нет устройств вывода</value></data>
+  <data name="StatusRunning" xml:space="preserve"><value>Дублирование включено</value></data>
+  <data name="StatusConnectingSuffix" xml:space="preserve"><value> · подключение…</value></data>
+  <data name="StatusDetails" xml:space="preserve"><value>источник: {0} · устройств: {1}</value></data>
+  <data name="StatusOffNoTargets" xml:space="preserve"><value>Дублирование выключено. Отметьте устройства и включите переключатель.</value></data>
+  <data name="StatusOffWithTargets" xml:space="preserve"><value>Дублирование выключено. Выбрано устройств: {0}</value></data>
+  <data name="SourceNotSelected" xml:space="preserve"><value>устройство не выбрано</value></data>
+  <data name="SourceUnavailable" xml:space="preserve"><value>недоступное устройство</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Открыть</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Выход</value></data>
+</root>

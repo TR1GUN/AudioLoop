@@ -18,6 +18,9 @@ std::vector<AudioEndpointInfo> EnumerateRenderEndpoints();
 // Идентификатор устройства воспроизведения по умолчанию (eMultimedia).
 std::wstring GetDefaultRenderEndpointId();
 
+// Делает указанное устройство воспроизведения устройством по умолчанию во всех ролях.
+bool SetDefaultRenderEndpoint(const std::wstring& endpointId);
+
 // Громкость endpoint'а (0..1); -1 при ошибке.
 float GetEndpointVolumeScalar(const std::wstring& endpointId);
 

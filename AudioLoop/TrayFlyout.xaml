@@ -37,7 +37,7 @@
                           VerticalAlignment="Center"/>
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="0">
-                    <TextBlock Text="Основное устройство"
+                    <TextBlock x:Uid="SourceHeader"
                                Style="{StaticResource CaptionTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                     <TextBlock x:Name="SourceName"
@@ -55,7 +55,6 @@
                         Padding="0"
                         Background="Transparent"
                         BorderThickness="0"
-                        ToolTipService.ToolTip="Открыть основные настройки"
                         Click="OpenSettings_Click">
                     <FontIcon Glyph="&#xE713;" FontSize="16"/>
                 </Button>
@@ -72,10 +71,14 @@
                 <ListView x:Name="DevicesList"
                           SelectionMode="None"
                           IsItemClickEnabled="False"
-                          Padding="0"/>
+                          Padding="0"
+                          ScrollViewer.VerticalScrollBarVisibility="Visible"
+                          ScrollViewer.VerticalScrollMode="Enabled"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          ScrollViewer.HorizontalScrollMode="Disabled"/>
 
                 <TextBlock x:Name="EmptyHint"
-                           Text="Других активных устройств воспроизведения не найдено."
+                           x:Uid="FlyoutEmptyHint"
                            Style="{StaticResource BodyTextBlockStyle}"
                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                            TextWrapping="Wrap"

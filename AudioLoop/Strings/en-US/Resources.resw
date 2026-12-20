@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="HeaderTitle.Text" xml:space="preserve"><value>System audio duplication</value></data>
+  <data name="HeaderDescription.Text" xml:space="preserve"><value>System audio from the selected source is played simultaneously on every checked output device.</value></data>
+  <data name="SourceLabel.Text" xml:space="preserve"><value>Audio source</value></data>
+  <data name="SourceComboAutomationName" xml:space="preserve"><value>Audio source</value></data>
+  <data name="RefreshButtonToolTip" xml:space="preserve"><value>Refresh device list</value></data>
+  <data name="RefreshButtonAutomationName" xml:space="preserve"><value>Refresh device list</value></data>
+  <data name="RoutingToggle.Header" xml:space="preserve"><value>Duplication</value></data>
+  <data name="RoutingToggle.OnContent" xml:space="preserve"><value>On</value></data>
+  <data name="RoutingToggle.OffContent" xml:space="preserve"><value>Off</value></data>
+  <data name="RoutingToggleAutomationName" xml:space="preserve"><value>System audio duplication</value></data>
+  <data name="LevelLabel.Text" xml:space="preserve"><value>Level</value></data>
+  <data name="LevelBarToolTip" xml:space="preserve"><value>Captured signal level</value></data>
+  <data name="OutputsTitle.Text" xml:space="preserve"><value>Output devices</value></data>
+  <data name="OutputsDescription.Text" xml:space="preserve"><value>Check the devices you want to duplicate audio to. The source device already plays audio itself, so it is excluded from the list. Checked devices support individual volume control.</value></data>
+  <data name="ColumnDevice.Text" xml:space="preserve"><value>Device</value></data>
+  <data name="ColumnVolume.Text" xml:space="preserve"><value>Volume</value></data>
+  <data name="ColumnDuplication.Text" xml:space="preserve"><value>Duplication</value></data>
+  <data name="EmptyHint.Text" xml:space="preserve"><value>No active output devices found.</value></data>
+  <data name="StatusText.Text" xml:space="preserve"><value>Duplication is off</value></data>
+  <data name="SourceHeader.Text" xml:space="preserve"><value>Primary device</value></data>
+  <data name="SettingsButtonToolTip" xml:space="preserve"><value>Open main settings</value></data>
+  <data name="SettingsButtonAutomationName" xml:space="preserve"><value>Open main settings</value></data>
+  <data name="FlyoutEmptyHint.Text" xml:space="preserve"><value>No other active playback devices found.</value></data>
+  <data name="DeviceVolumeToolTip" xml:space="preserve"><value>Device volume</value></data>
+  <data name="NoOutputDevices" xml:space="preserve"><value>No output devices</value></data>
+  <data name="StatusRunning" xml:space="preserve"><value>Duplication is on</value></data>
+  <data name="StatusConnectingSuffix" xml:space="preserve"><value> · connecting…</value></data>
+  <data name="StatusDetails" xml:space="preserve"><value>source: {0} · devices: {1}</value></data>
+  <data name="StatusOffNoTargets" xml:space="preserve"><value>Duplication is off. Check devices and turn on the switch.</value></data>
+  <data name="StatusOffWithTargets" xml:space="preserve"><value>Duplication is off. Selected devices: {0}</value></data>
+  <data name="SourceNotSelected" xml:space="preserve"><value>no device selected</value></data>
+  <data name="SourceUnavailable" xml:space="preserve"><value>unavailable device</value></data>
+  <data name="TrayMenuOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="TrayMenuExit" xml:space="preserve"><value>Exit</value></data>
+</root>

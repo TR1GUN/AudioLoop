@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "TrayIcon.h"
+#include "Localization.h"
 
 namespace
 {
@@ -135,9 +136,11 @@ LRESULT TrayIcon::handle(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 void TrayIcon::showMenu(int x, int y)
 {
     HMENU menu = CreatePopupMenu();
-    AppendMenuW(menu, MF_STRING, kCmdOpen, L"Открыть");
+    const std::wstring openLabel = Localization::Get(L"TrayMenuOpen");
+    const std::wstring exitLabel = Localization::Get(L"TrayMenuExit");
+    AppendMenuW(menu, MF_STRING, kCmdOpen, openLabel.c_str());
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, kCmdExit, L"Выход");
+    AppendMenuW(menu, MF_STRING, kCmdExit, exitLabel.c_str());
 
     SetForegroundWindow(m_hwnd);
     const UINT command = static_cast<UINT>(TrackPopupMenuEx(

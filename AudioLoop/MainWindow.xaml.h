@@ -3,27 +3,31 @@
 #include "MainWindow.g.h"
 
 #include "AudioEndpoints.h"
-#include "AudioRouter.h"
-#include "TrayFlyout.xaml.h"
-#include "TrayIcon.h"
 
-#include <map>
 #include <memory>
 #include <string>
 #include <vector>
 
+class AudioSession;
+
 namespace winrt::AudioLoop::implementation
 {
+    struct App;
+
     struct MainWindow : MainWindowT<MainWindow>
     {
         MainWindow() = default;
         ~MainWindow();
 
         void InitializeComponent();
+        void AttachApp(App* app);
+        void ShowFromSession();
+        void SyncFromSession();
+        HWND WindowHandle();
 
-        void SourceCombo_SelectionChanged(
+        void SourceList_ItemClick(
             winrt::Windows::Foundation::IInspectable const& sender,
-            winrt::Microsoft::UI::Xaml::Controls::SelectionChangedEventArgs const& args);
+            winrt::Microsoft::UI::Xaml::Controls::ItemClickEventArgs const& args);
 
         void RoutingToggle_Toggled(
             winrt::Windows::Foundation::IInspectable const& sender,
@@ -38,75 +42,42 @@ namespace winrt::AudioLoop::implementation
         {
             AudioEndpointInfo info;
             winrt::Microsoft::UI::Xaml::Controls::ListViewItem item{ nullptr };
-            winrt::Microsoft::UI::Xaml::Controls::CheckBox check{ nullptr };
+            winrt::Microsoft::UI::Xaml::Controls::ToggleSwitch toggle{ nullptr };
             winrt::Microsoft::UI::Xaml::Controls::TextBlock name{ nullptr };
-            winrt::Microsoft::UI::Xaml::Controls::TextBlock badge{ nullptr };
             winrt::Microsoft::UI::Xaml::Controls::StackPanel volumePanel{ nullptr };
             winrt::Microsoft::UI::Xaml::Controls::Slider volumeSlider{ nullptr };
             winrt::Microsoft::UI::Xaml::Controls::TextBlock volumeText{ nullptr };
         };
 
-        struct TargetVolume
-        {
-            float value = 1.0f;
-            bool manual = false;
-        };
+        AudioSession& Session();
 
         void LoadDevices();
         void UpdateRowStates();
         void UpdateStatus();
         void OnTimerTick();
         void SyncTargetControls();
-        void SyncAutoVolumes();
-
-        bool IsTargetSelected(std::wstring const& id) const;
-        void SetTargetSelected(std::wstring const& id, bool selected, bool fromFlyout);
-        std::vector<AudioRouter::TargetGain> BuildTargetGains() const;
-        void InitializeTargetVolume(std::wstring const& id);
 
         bool StartRouting();
         void StopRouting();
         void SyncRoutingToggle();
 
-        void ShowFromTray();
-        void ExitApplication();
-        HWND WindowHandle();
+        bool IsMainWindowVisible();
+        void UpdateTimerState();
 
-        void EnsureTrayFlyout();
-        void RefreshFlyoutData();
-        void ShowTrayFlyout();
-        void HideTrayFlyout();
-        void ToggleTrayFlyout();
-        HWND FlyoutWindowHandle();
-        void OnFlyoutAnimationTick();
-
-        std::vector<std::wstring> CheckedTargets() const;
         std::wstring SelectedSourceId();
-        std::wstring SourceDisplayName() const;
+        void UpdateSourceButtonText();
 
-        std::unique_ptr<AudioRouter> m_router;
-        std::unique_ptr<TrayIcon> m_tray;
+        App* m_app = nullptr;
         std::vector<std::unique_ptr<DeviceRow>> m_rows;
-        std::vector<std::wstring> m_selectedTargets;
-        std::map<std::wstring, TargetVolume> m_targetVolumes;
-        winrt::Microsoft::UI::Xaml::Window m_flyoutWindow{ nullptr };
-        winrt::AudioLoop::TrayFlyout m_flyoutControl{ nullptr };
         winrt::Microsoft::UI::Xaml::DispatcherTimer m_timer{ nullptr };
-        winrt::Microsoft::UI::Xaml::DispatcherTimer m_flyoutAnimTimer{ nullptr };
-        std::wstring m_activeSource;
+        int32_t m_sourceIndex = 0;
         int m_ticks = 0;
         bool m_suppressEvents = false;
-        bool m_flyoutVisible = false;
-        bool m_flyoutClosing = false;
-        ULONGLONG m_flyoutAutoHiddenTick = 0;
-        int m_flyoutFinalX = 0;
-        int m_flyoutFinalY = 0;
-        int m_flyoutSlidePx = 0;
-        int m_flyoutAnimStartY = 0;
-        int m_flyoutAnimEndY = 0;
-        ULONGLONG m_flyoutAnimStartTick = 0;
+        bool m_timerRunning = false;
+        std::wstring m_lastStatusText;
+        std::wstring m_lastStatusDetails;
+        int m_lastStatusState = -1;
         bool m_initialized = false;
-        bool m_exiting = false;
     };
 }
 

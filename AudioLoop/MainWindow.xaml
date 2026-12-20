@@ -7,9 +7,12 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="AudioLoop — дублирование звука">
+    Title="AudioLoop">
 
-    <Grid Padding="20" RowSpacing="16">
+    <Grid x:Name="RootLayout"
+          Padding="24"
+          RowSpacing="16"
+          Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -17,73 +20,209 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Spacing="4">
-            <TextBlock Text="Дублирование звука"
+        <StackPanel Grid.Row="0" Spacing="2">
+            <TextBlock x:Uid="HeaderTitle"
                        Style="{StaticResource TitleTextBlockStyle}"/>
-            <TextBlock Text="Системный звук с выбранного источника воспроизводится одновременно на всех отмеченных устройствах вывода."
+            <TextBlock x:Uid="HeaderDescription"
                        Style="{StaticResource BodyTextBlockStyle}"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                        TextWrapping="Wrap"/>
         </StackPanel>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="12">
-            <ComboBox x:Name="SourceCombo"
-                      Width="380"
-                      Header="Источник звука"
-                      SelectionChanged="SourceCombo_SelectionChanged"/>
-            <Button x:Name="RefreshButton"
-                    Content="Обновить список"
-                    VerticalAlignment="Bottom"
-                    Click="RefreshButton_Click"/>
-            <ToggleSwitch x:Name="RoutingToggle"
-                          Header="Дублирование"
-                          OnContent="Вкл"
-                          OffContent="Выкл"
-                          VerticalAlignment="Bottom"
-                          Toggled="RoutingToggle_Toggled"/>
-            <StackPanel VerticalAlignment="Bottom" Spacing="6" Margin="0,0,0,6">
-                <TextBlock Text="Уровень"
-                           Style="{StaticResource CaptionTextBlockStyle}"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
-                <ProgressBar x:Name="LevelBar"
-                             Width="140"
-                             Minimum="0"
-                             Maximum="1"
-                             Value="0"
-                             ToolTipService.ToolTip="Уровень захваченного сигнала"/>
-            </StackPanel>
-        </StackPanel>
-
-        <Grid Grid.Row="2" RowSpacing="8">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-
-            <StackPanel Grid.Row="0" Spacing="2">
-                <TextBlock Text="Устройства вывода"
-                           Style="{StaticResource SubtitleTextBlockStyle}"/>
-                <TextBlock Text="Отметьте устройства, на которые нужно дублировать звук. Устройство-источник уже воспроизводит звук само, поэтому исключено из списка. Для отмеченных устройств доступна индивидуальная громкость."
-                           Style="{StaticResource CaptionTextBlockStyle}"
-                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                           TextWrapping="Wrap"/>
-            </StackPanel>
-
-            <ListView x:Name="TargetsList"
-                      Grid.Row="1"
-                      SelectionMode="None"/>
-        </Grid>
-
-        <Border Grid.Row="3"
-                Padding="12"
+        <Border Grid.Row="1"
+                Padding="16"
                 Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                 BorderThickness="1"
                 CornerRadius="{ThemeResource ControlCornerRadius}">
-            <TextBlock x:Name="StatusText"
-                       Text="Дублирование выключено"
-                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                       TextWrapping="Wrap"/>
+            <Grid ColumnSpacing="24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock x:Uid="SourceLabel"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <DropDownButton x:Name="SourceCombo"
+                                        Grid.Column="0"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Stretch"
+                                        MinWidth="220"
+                                        IsEnabled="False">
+                            <TextBlock x:Name="SourceComboText"
+                                       Text=""
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center"/>
+                            <DropDownButton.Flyout>
+                                <Flyout x:Name="SourceFlyout"
+                                        Placement="BottomEdgeAlignedLeft">
+                                    <ListView x:Name="SourceList"
+                                              Width="380"
+                                              MaxHeight="320"
+                                              SelectionMode="None"
+                                              IsItemClickEnabled="True"
+                                              ItemClick="SourceList_ItemClick"
+                                              ScrollViewer.VerticalScrollBarVisibility="Visible"
+                                              ScrollViewer.VerticalScrollMode="Enabled"
+                                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                              ScrollViewer.HorizontalScrollMode="Disabled"/>
+                                </Flyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <Button x:Name="RefreshButton"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Click="RefreshButton_Click">
+                            <FontIcon Glyph="&#xE72C;" FontSize="14"/>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Spacing="8"
+                            MinWidth="230"
+                            VerticalAlignment="Center">
+                    <ToggleSwitch x:Name="RoutingToggle"
+                                  x:Uid="RoutingToggle"
+                                  Toggled="RoutingToggle_Toggled"/>
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Uid="LevelLabel"
+                                   Style="{StaticResource CaptionTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <ProgressBar x:Name="LevelBar"
+                                     Minimum="0"
+                                     Maximum="1"
+                                     Value="0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                Padding="16"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="{ThemeResource ControlCornerRadius}">
+            <Grid RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Spacing="2">
+                    <TextBlock x:Uid="OutputsTitle"
+                               Style="{StaticResource SubtitleTextBlockStyle}"/>
+                    <TextBlock x:Uid="OutputsDescription"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Grid Grid.Row="1"
+                      Padding="12,0,12,0"
+                      ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="190"/>
+                        <ColumnDefinition Width="96"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Uid="ColumnDevice"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock Grid.Column="1"
+                               x:Uid="ColumnVolume"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock Grid.Column="2"
+                               x:Uid="ColumnDuplication"
+                               Style="{StaticResource CaptionTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               HorizontalAlignment="Right"/>
+                </Grid>
+
+                <Grid Grid.Row="2">
+                    <ListView x:Name="TargetsList"
+                              SelectionMode="None"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible"
+                              ScrollViewer.VerticalScrollMode="Enabled"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              ScrollViewer.HorizontalScrollMode="Disabled"/>
+                    <TextBlock x:Name="EmptyHint"
+                               x:Uid="EmptyHint"
+                               Style="{StaticResource BodyTextBlockStyle}"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"
+                               Margin="12"
+                               Visibility="Collapsed"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3"
+                Padding="14,10"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="{ThemeResource ControlCornerRadius}">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0"
+                      Width="22"
+                      Height="22"
+                      VerticalAlignment="Center">
+                    <Ellipse x:Name="StatusDotOff"
+                             Width="10"
+                             Height="10"
+                             Fill="{ThemeResource TextFillColorTertiaryBrush}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+                    <Ellipse x:Name="StatusDotOn"
+                             Width="10"
+                             Height="10"
+                             Fill="{ThemeResource SystemFillColorSuccessBrush}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Visibility="Collapsed"/>
+                    <ProgressRing x:Name="StatusRing"
+                                  Width="20"
+                                  Height="20"
+                                  IsActive="False"
+                                  Visibility="Collapsed"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                </Grid>
+
+                <TextBlock x:Name="StatusText"
+                           x:Uid="StatusText"
+                           Grid.Column="1"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock x:Name="StatusDetailsText"
+                           Grid.Column="2"
+                           Text=""
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           Visibility="Collapsed"/>
+            </Grid>
         </Border>
     </Grid>
 </Window>

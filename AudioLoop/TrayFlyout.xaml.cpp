@@ -3,6 +3,7 @@
 #if __has_include("TrayFlyout.g.cpp")
 #include "TrayFlyout.g.cpp"
 #endif
+#include "Localization.h"
 
 using namespace winrt;
 using namespace winrt::Microsoft::UI::Xaml;
@@ -13,6 +14,11 @@ namespace winrt::AudioLoop::implementation
     TrayFlyout::TrayFlyout()
     {
         InitializeComponent();
+
+        ToolTipService::SetToolTip(
+            SettingsButton(), box_value(hstring{ Localization::Get(L"SettingsButtonToolTip") }));
+        winrt::Microsoft::UI::Xaml::Automation::AutomationProperties::SetName(
+            SettingsButton(), hstring{ Localization::Get(L"SettingsButtonAutomationName") });
     }
 
     void TrayFlyout::SetData(std::wstring sourceName, std::wstring sourceGlyph, std::vector<FlyoutDevice> devices)

@@ -129,6 +129,8 @@
   <ItemGroup>
     <ClInclude Include="AudioEndpoints.h" />
     <ClInclude Include="AudioRouter.h" />
+    <ClInclude Include="AudioSession.h" />
+    <ClInclude Include="Localization.h" />
     <ClInclude Include="RenderSink.h" />
     <ClInclude Include="TrayFlyout.xaml.h">
       <DependentUpon>TrayFlyout.xaml</DependentUpon>
@@ -148,8 +150,14 @@
     <Page Include="TrayFlyout.xaml" />
   </ItemGroup>
   <ItemGroup>
+    <PRIResource Include="Strings\ru-RU\Resources.resw" />
+    <PRIResource Include="Strings\en-US\Resources.resw" />
+  </ItemGroup>
+  <ItemGroup>
     <ClCompile Include="AudioEndpoints.cpp" />
     <ClCompile Include="AudioRouter.cpp" />
+    <ClCompile Include="AudioSession.cpp" />
+    <ClCompile Include="Localization.cpp" />
     <ClCompile Include="RenderSink.cpp" />
     <ClCompile Include="TrayFlyout.xaml.cpp">
       <DependentUpon>TrayFlyout.xaml</DependentUpon>
